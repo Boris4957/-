@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spritz & Sips — Non‑Alcoholic Drinks</title>
+    <meta name="description" content="Discover refreshing non‑alcoholic drinks: sodas, juices, mocktails, kombucha, tea, and sparkling water.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="Spritz and Sips Home">
+          <span class="logo">🍹</span>
+          <span class="brand-text">Spritz & Sips</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="#" class="nav-link" data-view="home">Home</a>
+          <a href="#" class="nav-link" data-view="catalog">Catalog</a>
+          <a href="#" class="nav-link" data-view="about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="app" class="container">
+      <section class="hero" id="home" tabindex="-1">
+        <div class="hero-content">
+          <h1>Refreshing Non‑Alcoholic Drinks</h1>
+          <p>Curated flavors, zero buzz. Shop sodas, juices, kombucha, mocktails, and more.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalog" data-view="catalog">Browse Catalog</a>
+            <a class="btn btn-ghost" href="#about" data-view="about">Learn More</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="bubble b1"></div>
+          <div class="bubble b2"></div>
+          <div class="bubble b3"></div>
+        </div>
+      </section>
+
+      <section id="catalog" class="catalog" aria-labelledby="catalog-title" hidden>
+        <h2 id="catalog-title">Catalog</h2>
+        <div class="catalog-layout">
+          <aside class="filters" aria-label="Filters">
+            <form id="filters-form">
+              <div class="filter-group">
+                <label for="search">Search</label>
+                <div class="search-wrap">
+                  <input id="search" name="search" type="search" placeholder="Search drinks">
+                  <button type="button" id="clear-search" aria-label="Clear search">×</button>
+                </div>
+              </div>
+              <div class="filter-group">
+                <span class="filter-label">Category</span>
+                <div class="chip-group" role="group" aria-label="Category">
+                  <button type="button" class="chip" data-filter="category" data-value="Soda">Soda</button>
+                  <button type="button" class="chip" data-filter="category" data-value="Juice">Juice</button>
+                  <button type="button" class="chip" data-filter="category" data-value="Mocktail">Mocktail</button>
+                  <button type="button" class="chip" data-filter="category" data-value="Kombucha">Kombucha</button>
+                  <button type="button" class="chip" data-filter="category" data-value="Tea/Coffee">Tea/Coffee</button>
+                  <button type="button" class="chip" data-filter="category" data-value="Sparkling Water">Sparkling Water</button>
+                </div>
+              </div>
+              <div class="filter-group">
+                <span class="filter-label">Flavor</span>
+                <div class="chip-group" role="group" aria-label="Flavor">
+                  <button type="button" class="chip" data-filter="flavor" data-value="Citrus">Citrus</button>
+                  <button type="button" class="chip" data-filter="flavor" data-value="Berry">Berry</button>
+                  <button type="button" class="chip" data-filter="flavor" data-value="Tropical">Tropical</button>
+                  <button type="button" class="chip" data-filter="flavor" data-value="Herbal">Herbal</button>
+                  <button type="button" class="chip" data-filter="flavor" data-value="Ginger">Ginger</button>
+                </div>
+              </div>
+              <div class="filter-group">
+                <label for="sugar">Sugar</label>
+                <select id="sugar" name="sugar">
+                  <option value="">Any</option>
+                  <option value="No Added">No Added</option>
+                  <option value="Low">Low</option>
+                  <option value="Regular">Regular</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="caffeine">Caffeine</label>
+                <select id="caffeine" name="caffeine">
+                  <option value="">Any</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="sort">Sort</label>
+                <select id="sort" name="sort">
+                  <option value="popular">Popular</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="calories-asc">Calories: Low to High</option>
+                  <option value="calories-desc">Calories: High to Low</option>
+                </select>
+              </div>
+              <div class="filter-actions">
+                <button type="button" id="reset-filters" class="btn btn-ghost">Reset</button>
+              </div>
+            </form>
+          </aside>
+          <section class="grid" id="products" aria-live="polite"></section>
+        </div>
+      </section>
+
+      <section id="about" class="about" hidden>
+        <h2>About</h2>
+        <p>We celebrate flavor without alcohol. Our catalog features craft sodas, cold‑pressed juices, sparkling waters, kombucha, botanicals, and bar‑quality mocktails. Perfect for mindful sipping, designated drivers, and any moment where taste matters.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <small>© <span id="year"></span> Spritz & Sips · Non‑Alcoholic Drinks</small>
+        <a href="#" class="to-top" aria-label="Back to top">↑</a>
+      </div>
+    </footer>
+
+    <dialog id="product-modal" aria-labelledby="product-title">
+      <div class="modal-content">
+        <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+        <img id="product-image" alt="">
+        <div class="modal-details">
+          <h3 id="product-title"></h3>
+          <p id="product-desc"></p>
+          <div class="modal-meta">
+            <span id="product-category"></span>
+            <span id="product-flavors"></span>
+            <span id="product-calories"></span>
+            <span id="product-sugar"></span>
+            <span id="product-caffeine"></span>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-primary" id="modal-primary">Add to wishlist</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
