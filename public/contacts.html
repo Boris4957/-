@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Електроникс — Контакти</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/index.html">🔌 Електроникс</a>
+        <nav class="nav" aria-label="Навигация">
+          <a href="/index.html">Начало</a>
+          <a href="/products.html">Продукти</a>
+          <a class="active" href="/contacts.html">Контакти</a>
+        </nav>
+        <div class="auth">
+          <button id="login-btn" class="btn">Вход</button>
+          <button id="register-btn" class="btn btn-primary">Регистрация</button>
+        </div>
+      </div>
+    </header>
+    <main class="container contact">
+      <h1>Контакти</h1>
+      <form id="contact-form">
+        <input type="text" name="name" placeholder="Име" required>
+        <input type="email" name="email" placeholder="Имейл" required>
+        <textarea name="message" placeholder="Съобщение" required></textarea>
+        <button class="btn btn-primary" type="submit">Изпрати</button>
+      </form>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <small>© <span id="year"></span> Електроникс</small>
+      </div>
+    </footer>
+
+    <dialog id="login-dialog">
+      <form id="login-form" class="modal" method="dialog">
+        <h3>Вход</h3>
+        <input type="email" name="email" placeholder="Имейл" required>
+        <input type="password" name="password" placeholder="Парола" required>
+        <div class="modal-actions">
+          <button id="close-login" type="button" class="btn">Затвори</button>
+          <button type="submit" class="btn btn-primary">Вход</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="register-dialog">
+      <form id="register-form" class="modal" method="dialog">
+        <h3>Регистрация</h3>
+        <input type="text" name="name" placeholder="Име" required>
+        <input type="email" name="email" placeholder="Имейл" required>
+        <input type="password" name="password" placeholder="Парола" required>
+        <div class="modal-actions">
+          <button id="close-register" type="button" class="btn">Затвори</button>
+          <button type="submit" class="btn btn-primary">Регистрация</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      document.getElementById('contact-form').addEventListener('submit', e => {
+        e.preventDefault();
+        alert('Благодарим! Ще се свържем скоро.');
+      });
+    </script>
+    <script src="/main.js" type="module"></script>
+  </body>
+</html>
